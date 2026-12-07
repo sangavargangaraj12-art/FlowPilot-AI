@@ -4,46 +4,52 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-// Load environment variables
+import authRoutes from "./routes/authRoutes.js";
+import profileRoutes from "./routes/profileRoutes.js";
+import workflowRoutes from "./routes/workflowRoutes.js";
+
 dotenv.config();
 
-// Initialize Express
 const app = express();
 
 // Middleware
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  })
+);
 
 app.use(express.json());
 
+// API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/workflows", workflowRoutes);
+
 // Welcome API
 app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Welcome to FlowPilot AI Backend!",
-        status: "Server is running"
-    });
+  res.status(200).json({
+    success: true,
+    message: "Welcome to FlowPilot AI Backend!",
+    status: "Server is running",
+  });
 });
 
 // Health check API
 app.get("/api/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        service: "FlowPilot AI Backend",
-        status: "Healthy",
-        timestamp: new Date()
-    });
+  res.status(200).json({
+    success: true,
+    service: "FlowPilot AI Backend",
+    status: "Healthy",
+    timestamp: new Date(),
+  });
 });
 
-// Server port
 const PORT = process.env.PORT || 5000;
 
-// Start server
-// Connect to MongoDB before starting the server
+// Connect to MongoDB before starting server
 await connectDB();
 
-// Start Express server
 app.listen(PORT, () => {
-    console.log(`FlowPilot AI Backend running on port ${PORT}`);
+  console.log(`FlowPilot AI Backend running on port ${PORT}`);
 });
